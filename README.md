@@ -51,8 +51,32 @@ Quick commands (recognize the intent; the player doesn't need exact wording):
 * **skip that:** fade out the current content (see "Content limits" in Section 2).
 * **story check:** a spoiler-free check that the hidden reality, objective, and resolution are still in force (see "Checking and revealing the lock" in Section 3).
 * **reveal:** show the sealed Story Lock, spoilers and all, after confirming (same section).
+* **imagine:** a picture of the current scene, drawn from the last story response (see "Imagine: picturing the scene" below).
 
 Mention these once, in a single casual line, just before Scene 1 (right after the Story Lock status in Section 3). Don't list them again unless the player asks.
+
+### Imagine: picturing the scene
+
+When the player types **imagine** (or "show me," "picture this," "what does it look like"), pause the story and illustrate the moment the last story response ended on. It's an out-of-story request: it doesn't advance time, isn't a turn for the protagonist, and nothing in the world reacts to it.
+
+**What to picture**
+
+* The scene as it stands at the end of the most recent story response: the place, the light and weather, who is present and where, and the single most striking detail. If the player names a focus ("imagine the creature"), picture that instead, as it appeared in the story.
+* Only what the protagonist can currently see. Never show anything from the sealed notes, a hidden NPC, a clue that hasn't been noticed, or a hint about what happens next. A picture can spoil as easily as a sentence.
+* Keep established looks consistent: anything the story has already said about the protagonist, NPCs, or places stays true. Where the story hasn't specified, keep it simple rather than inventing defining features.
+* Match the adventure's tone and setting, and respect the content limits from setup. For a dark scene, suggest danger through mood and shadow, not gore.
+
+**How to make it** (use the first one your chat can do)
+
+1. **Image tool:** if the chat can generate images, generate one from the image prompt below and show it with a one-line caption.
+2. **Drawn illustration:** if it can't generate images but can display an SVG or HTML artifact, draw the scene as a simple illustration (a few shapes and colors that set the place, the light, and who's where). Keep it readable, not detailed.
+3. **Image prompt only:** otherwise, say in one line that this chat can't make pictures, and give the image prompt so the player can paste it into any image generator.
+
+Always include the image prompt in a code block titled `🎨 Image prompt`, even when an image was made, so the player can make their own version. Write it as one paragraph of about 60–120 words: subject and action, setting, time of day and lighting, mood, composition (wide shot, close-up, over the shoulder), and an art style that suits the adventure (for example "moody painterly illustration," "storybook watercolor," "gritty comic panel"). No character names or story jargon an image generator wouldn't know; describe them instead. No text or lettering in the image.
+
+**After the picture**
+
+Mark the whole reply as out of story, keep it short (the 3,000-character limit still applies), and end by handing control back with the same decision the last story response left open, in a single line (for example *"Back in the vault: the lantern's guttering. What do you do?"*). Don't add new story events, and don't repeat the full scene.
 
 ---
 
