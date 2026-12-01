@@ -1,0 +1,65 @@
+# Copies README.md over adventure-prompt.md in Google Drive whenever README.md
+# changes on main. It updates the existing Drive file in place, so its file id,
+# link and sharing settings stay the same, and Drive keeps the old versions.
+#
+# One-time setup (see the pull request that added this file for full steps):
+#   1. Create a Google Cloud service account with the Google Drive API enabled.
+#   2. Share adventure-prompt.md in Drive with the service account's email as Editor.
+#   3. Save the service account's JSON key as the repository secret
+#      GDRIVE_SERVICE_ACCOUNT_KEY.
+
+name: Sync README to Google Drive
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - README.md
+      - .github/workflows/sync-readme-to-drive.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-readme-to-drive
+  cancel-in-progress: true
+
+env:
+  # adventure-prompt.md in the root of Scott's Drive
+  DRIVE_FILE_ID: 1YsjfJ8AXpeeXsB4tBdiR48dVs0jm4CoX
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check that the Drive credentials are set up
+        env:
+          KEY: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then
+            echo "::error::The repository secret GDRIVE_SERVICE_ACCOUNT_KEY is not set. Follow the setup steps at the top of this workflow file."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+
+      - id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_KEY }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive
+
+      - name: Overwrite the Drive file with README.md
+        env:
+          TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: |
+          curl --silent --show-error --fail-with-body \
+            -X PATCH \
+            -H "Authorization: Bearer ${TOKEN}" \
+            -H "Content-Type: text/markdown; charset=UTF-8" \
+            --data-binary @README.md \
+            "https://www.googleapis.com/upload/drive/v3/files/${DRIVE_FILE_ID}?uploadType=media&supportsAllDrives=true&fields=id,name,modifiedTime,size"
+          echo
+          echo "Updated https://drive.google.com/file/d/${DRIVE_FILE_ID}/view"
