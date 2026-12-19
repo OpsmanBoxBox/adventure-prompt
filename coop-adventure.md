@@ -1,4 +1,4 @@
-# Reusable Interactive Adventure Framework (Multi-User)
+# Reusable Interactive Adventure Framework (Co-op)
 
 ## Purpose
 
@@ -539,7 +539,7 @@ Give the notice once per primary narrative. If the group ends the adventure befo
 
 The handoff starts a new conversation with this framework and continues the same adventure. Keep it within the length rule in Section 1. Include:
 
-* a one-line instruction to the new conversation: continue this adventure using the multi-user framework, treating everything below as canon
+* a one-line instruction to the new conversation: continue this adventure using the co-op framework (coop-adventure.md), treating everything below as canon
 * tone, pace, stakes, the group's content limits, and each player's answer style, including any dial changes made during play
 * the **Party roster**: every card in its current state, ties included, marked present, away, or retired
 * who opened the last round, so the rotation continues fairly
