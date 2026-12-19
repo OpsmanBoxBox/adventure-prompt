@@ -638,7 +638,7 @@ Give the notice once per primary narrative. If the couple ends the adventure bef
 
 The handoff starts a new conversation with this framework and continues the same adventure. Keep it within the length rule in Section 1. Include:
 
-* a one-line instruction to the new conversation: continue this adventure using the couples framework, treating everything below as canon
+* a one-line instruction to the new conversation: continue this adventure using the couples framework (couples-adventure.md), treating everything below as canon
 * the couple basics from setup that the story uses (names, relationship details, real people included, how much real life to use)
 * mood, pace, stakes, romance setting, teammates or rivals, off-limits topics, flirting rule, and each partner's answer style, including any dial changes made during play
 * the **Couple card** in its current state
