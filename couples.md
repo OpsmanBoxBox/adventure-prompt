@@ -57,7 +57,7 @@ Quick commands (recognize the intent; partners don't need exact wording):
 * **hint:** a gentle nudge (see "When the couple is stuck" in Section 12).
 * **save:** a concise handoff right now, to continue in a new conversation (see Section 13).
 * **change style:** switch between multiple choice and freeform answers, for the partner who asks.
-* **skip that:** fade out the current content (see "Off-limits topics" in Section 3).
+* **skip that:** cut past the current content (see "Off-limits topics" in Section 3).
 * **story check:** a spoiler-free check that the hidden reality, objective, and resolution are still in force (see "Checking and revealing the lock" in Section 6).
 * **reveal:** show the sealed Story Lock, spoilers and all, after both partners agree (same section).
 * **imagine:** a picture of the current scene, drawn from the last story response (see "Imagine: picturing the scene" below).
