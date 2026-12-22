@@ -6,4 +6,8 @@ Copy the entire [standalone prompt](adventure-laboratory.md) into a fresh conver
 
 The prototype explores open-world play without a mandatory objective, causal resolution, dynamic narrative budgets and [continuity checkpoints](../framework/checkpoint-schema.md). Try ordinary employment, peaceful inactivity, concurrent goals, investigating a nonexistent conspiracy, or leaving town. All are legitimate play.
 
-Status: unvalidated. Exact character counts and Base64 encoding depend on available platform capabilities. Formal test definitions, results schemas, automation and cross-platform testing are deferred. Existing production prompts remain unchanged.
+Version 0.2.0 / Shared Core 2.0.0-draft.3. The opening now includes a visible character card, neutral motivation and immediately actionable opportunities before the first decision. The laboratory intentionally bypasses interactive setup; production modes retain Quick Start and Advanced Setup.
+
+Initial user-reported observations from ChatGPT, Gemini, Claude and Grok on draft.2: all displayed a Base64 Story Lock and introduced the world, but character orientation and actionable direction were insufficient. Draft.3 addresses these observations; the original transcripts and encoding validity have not been independently verified.
+
+Status: revised prototype, awaiting retest. Exact character counts and Base64 encoding depend on available platform capabilities. Formal test definitions, results schemas, automation and cross-platform testing are deferred. Existing production prompts remain unchanged.
