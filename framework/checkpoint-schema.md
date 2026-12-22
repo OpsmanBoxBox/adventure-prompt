@@ -8,7 +8,7 @@ Suggested YAML structure (illustrative, not a strict machine schema):
 
 ```yaml
 checkpoint_version: 1
-framework_version: 2.0.0-draft.2
+framework_version: 2.0.0-draft.3
 mode: solo
 kind: rolling
 checkpoint: 3
