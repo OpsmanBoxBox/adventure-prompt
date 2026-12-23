@@ -8,7 +8,7 @@ Suggested YAML structure (illustrative, not a strict machine schema):
 
 ```yaml
 checkpoint_version: 1
-framework_version: 2.0.0-draft.4
+framework_version: 2.0.0-draft.5
 mode: solo
 kind: rolling
 checkpoint: 3
@@ -44,4 +44,4 @@ hidden_state_b64: null
 hidden_state_verification: not_applicable
 ```
 
-For portable saves set kind to portable and include story_lock_b64 with the complete original payload and its verification status. Preserve relevant character conditions, capabilities and possessions in characters. The objectives collection tracks secondary objectives. Preserve the full primary objective, act progress and unresolved threads in checkpoint state; keep unrevealed objective details and spoiler-sensitive act or thread information in hidden_state_b64 instead of readable fields. Omit current_act from the readable example when it would spoil the narrative; do not announce act transitions during play. Keep undiscovered facts out of readable fields. Base64 is not encryption. Verify round trips where supported; otherwise mark unverified. Do not fabricate inaccessible state. Keep checkpoints compact and separate from narrative budgets.
+For portable saves set kind to portable and include story_lock_b64 with the complete original payload and its verification status. Preserve relevant character conditions, capabilities and possessions in characters. The objectives collection tracks secondary objectives. Preserve the full primary objective, act progress and unresolved threads in checkpoint state; keep unrevealed objective details and spoiler-sensitive act or thread information in hidden_state_b64 instead of readable fields. primary_status is active, succeeded, partial, transformed, failed or abandoned; once a story failure or abandonment is revealed in play it may be readable, but keep failure-state definitions and progress toward untriggered ones in hidden_state_b64. Omit current_act from the readable example when it would spoil the narrative; do not announce act transitions during play. Keep undiscovered facts out of readable fields. Base64 is not encryption. Verify round trips where supported; otherwise mark unverified. Do not fabricate inaccessible state. Keep checkpoints compact and separate from narrative budgets.
