@@ -1,47 +1,57 @@
 # Continuity checkpoint specification
 
-Version: 1 (draft)
+Version: 2 (draft)
 
-Rolling checkpoints are automatic after approximately ten substantive resolution cycles and significant transitions, including before substantial time jumps when practical. Portable saves are generated on explicit save or session conclusion. Both preserve current state; portable saves additionally contain the original Story Lock verbatim. A rolling checkpoint alone may not be sufficient for fresh-chat recovery.
+Rolling checkpoints are automatic after about ten substantive turns (completed rounds in group play) and at significant transitions, including before big time jumps when practical. Portable saves are generated on "save," at session end, or as an end-of-adventure option. Both preserve current state; portable saves also contain the original sealed notes verbatim while the primary objective is active, plus a one-line instruction to continue the adventure as canon with this framework and mode. A rolling checkpoint alone may not be enough to recover in a fresh chat.
 
 Suggested YAML structure (illustrative, not a strict machine schema):
 
 ```yaml
-checkpoint_version: 1
-framework_version: 2.0.0-draft.5
-mode: solo
-kind: rolling
+checkpoint_version: 2
+framework_version: 2.0.0-draft.6
+mode: solo            # solo | coop | couples
+kind: rolling         # rolling | portable
 checkpoint: 3
-resolution_cycles: 30
+turns: 30             # completed rounds in group play
 story_lock_ref: original-lock
+preferences:
+  answer_style: freeform        # per player in group modes
+  tone: light
+  stakes: no_death              # inferred from tone unless set in Advanced Setup
+  difficulty: balanced
+  narration_density: balanced
+  content_limits: []
+  dial_changes: []              # e.g. "faster", "a bit darker"
 world:
   time: Thursday afternoon
   location: Elsewhere Market
+  immediate_situation: null
   established_facts: []
   corrections: []
-characters: []
-npc_developments: []
+characters: []                  # cards with conditions, capabilities, possessions
+npcs: []                        # relationships, debts, promises
+in_motion: []                   # developments the world is still moving on
 character_knowledge: {}
 narrative:
   primary_objective_known: null
-  primary_status: active
-  current_act: I
+  primary_status: active        # active | succeeded | partial | transformed | failed | abandoned
+  pieces_found: "1 of 4"        # count only
+  current_act: I                # omit if it would spoil
+  key_decisions: []
   known_unresolved_threads: []
-objectives:
+objectives:                     # secondary objectives
   active: []
   suspended: []
   completed: []
   failed: []
   abandoned: []
-preferences:
-  difficulty: balanced
-  narration_density: balanced
-  permanent_death: false
-  boundaries: []
+mode_state: {}                  # see below
 pending_actions: []
 resume_at: market entrance
 hidden_state_b64: null
 hidden_state_verification: not_applicable
 ```
 
-For portable saves set kind to portable and include story_lock_b64 with the complete original payload and its verification status. Preserve relevant character conditions, capabilities and possessions in characters. The objectives collection tracks secondary objectives. Preserve the full primary objective, act progress and unresolved threads in checkpoint state; keep unrevealed objective details and spoiler-sensitive act or thread information in hidden_state_b64 instead of readable fields. primary_status is active, succeeded, partial, transformed, failed or abandoned; once a story failure or abandonment is revealed in play it may be readable, but keep failure-state definitions and progress toward untriggered ones in hidden_state_b64. Omit current_act from the readable example when it would spoil the narrative; do not announce act transitions during play. Keep undiscovered facts out of readable fields. Base64 is not encryption. Verify round trips where supported; otherwise mark unverified. Do not fabricate inaccessible state. Keep checkpoints compact and separate from narrative budgets.
+mode_state holds what the mode needs to resume fairly. Co-op: the party roster with each card marked present, away or retired, who opened the last round, and groups if the party is split. Couples: the Couple card, couple basics the story uses, romance setting, flirting rule, real people included and how much real life to use, who opened the last round. Solo: usually empty.
+
+For portable saves set kind to portable and include story_lock_b64 with the complete original payload and its verification status. Keep unrevealed objective details, spoiler-sensitive act or thread information, which pieces remain, and failure-state definitions and progress in hidden_state_b64, never in readable fields. Once a failure or abandonment has happened in play, primary_status may show it. Base64 is not encryption. Verify round trips where supported; otherwise mark unverified. Never fabricate inaccessible state. Keep checkpoints compact and separate from narrative budgets.

@@ -14,4 +14,6 @@ Version 0.3.0 / Shared Core 2.0.0-draft.4. User feedback on draft.3 indicated a 
 
 Version 0.4.0 / Shared Core 2.0.0-draft.5. At user request, the Story Lock now includes three locked failure states for the primary objective: two story failures tied to independent forces, and one abandonment state for walking away or never taking part. Quiet play and diversions are not failures; abandonment by non-participation needs the central direction to be clear, a closing-window signal in the world, and the driving force reaching its locked outcome. Any conclusion, including failure, opens the end-of-adventure options: keep going, a new narrative arc, or a portable save.
 
+Version 0.5.0 / Shared Core 2.0.0-draft.6. The core now carries the shared player-facing layer from the current Solo, Co-op and Couples prompts (speech and action marks, setup flow, dial, skip that, imagine, stuck help, story check, two-layer truth, required pieces, Story Lock status card), a mode override list and setup order per mode near the top, and American spelling. The fixture now states tone, length and answer style.
+
 Status: revised prototype, awaiting retest. Exact character counts and Base64 encoding depend on available platform capabilities. Formal test definitions, results schemas, automation and cross-platform testing are deferred. Existing production prompts remain unchanged.
