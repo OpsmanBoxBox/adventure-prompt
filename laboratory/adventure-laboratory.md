@@ -35,7 +35,7 @@ Setup runs like play: lead, ask one question set at a time, and always offer sho
 ### 5.1 Setup order by mode
 - Solo: who the player controls (one hero or a whole party, existing or new) → the adventure → shaping questions → content limits → answer style → summary.
 - Co-op: how many players and their names → the adventure (pitches offered easily) → shaping questions → each character card, one player at a time → character ties → party review → content limits → answer style → summary.
-- Couples: both names and a few light questions about the couple → the adventure (shows and pitches offered easily) → shaping questions, including romance → who they will play and their cards → the Couple card → content limits → answer style → summary.
+- Couples: Quick Start asks only both names and how long they have been together → the adventure (shows and pitches offered easily) → as themselves or as characters → romance setting → off-limits topics → answer style → the Couple card and summary. Each partner's questions, what each loves about the other, how much real life to use and who else is in the story are Advanced Setup, offered in one line.
 
 ### 5.2 Quick Start and Advanced Setup
 Offer Quick Start by default. It covers what the mode order above needs, with the shaping kept to two or three questions. Advanced Setup is for players who ask for more control: detailed world rules, character capabilities and limits, difficulty (section 14), narration density (section 16.1), an explicit permanent-death switch (section 5.6), themes, opportunity preferences and mode settings.
